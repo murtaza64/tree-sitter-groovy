@@ -1807,6 +1807,10 @@
               "value": "[^*]*\\*+([^/*][^*]*\\*+)*\\/"
             }
           ]
+        },
+        {
+          "type": "STRING",
+          "value": "/**/"
         }
       ]
     },
@@ -1825,48 +1829,72 @@
           }
         },
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "IMMEDIATE_TOKEN",
-            "content": {
-              "type": "PATTERN",
-              "value": "[^\\n\\.]+[\\.]?"
-            }
-          },
-          "named": true,
-          "value": "first_line"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "groovy_doc_param"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "groovy_doc_throws"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "groovy_doc_tag"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "groovy_doc_at_text"
-              },
-              {
-                "type": "PATTERN",
-                "value": "([^@*]|\\*[^/])([^*\\s@]|[^\\s\\n]@|\\*[^/])+"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "IMMEDIATE_TOKEN",
+              "content": {
+                "type": "STRING",
+                "value": "/"
               }
-            ]
-          }
-        },
-        {
-          "type": "STRING",
-          "value": "*/"
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "IMMEDIATE_TOKEN",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "([^\\n\\.*]|\\*+[^\\n\\.*\\/])+[\\.]?"
+                    }
+                  },
+                  "named": true,
+                  "value": "first_line"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "groovy_doc_param"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "groovy_doc_throws"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "groovy_doc_tag"
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "groovy_doc_at_text"
+                      },
+                      {
+                        "type": "PATTERN",
+                        "value": "([^@*]|\\*[^/])([^*\\s@]|[^\\s\\n]@|\\*[^/])+"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "TOKEN",
+                  "content": {
+                    "type": "PREC",
+                    "value": 1,
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "\\*+\\/"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
         }
       ]
     },

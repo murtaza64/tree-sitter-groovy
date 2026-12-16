@@ -2334,7 +2334,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "first_line",
@@ -4735,10 +4735,6 @@
     "named": false
   },
   {
-    "type": "*/",
-    "named": false
-  },
-  {
     "type": "*:",
     "named": false
   },
@@ -4812,6 +4808,10 @@
   },
   {
     "type": "/**",
+    "named": false
+  },
+  {
+    "type": "/**/",
     "named": false
   },
   {

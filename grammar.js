@@ -248,27 +248,31 @@ module.exports = grammar({
     comment: $ => choice(
       /\/\/[^\n]*/,
       seq('/*', /[^*]*\*+([^/*][^*]*\*+)*\//), // not sure why comments work better as seq
+      '/**/',
     ),
 
     groovy_doc: $ =>
       // seq('/**', /[^*]*\*+([^/*][^*]*\*+)*\//),
       seq(
         '/**',
-        // optional(
-          token.immediate(/[*\n\s]+/),
-          alias(token.immediate(/[^\n\.]+[\.]?/), $.first_line),
-        // ),
-        repeat(
-          choice(
-            // /[^*\s]*(\*[^/][^*\s]+)*/
-            $.groovy_doc_param,
-            $.groovy_doc_throws,
-            $.groovy_doc_tag,
-            $.groovy_doc_at_text,
-            /([^@*]|\*[^/])([^*\s@]|[^\s\n]@|\*[^/])+/,
+        token.immediate(/[*\n\s]+/),
+        choice(
+          token.immediate('/'),
+          seq(
+            alias(token.immediate(/([^\n\.*]|\*+[^\n\.*\/])+[\.]?/), $.first_line),
+            repeat(
+              choice(
+                // /[^*\s]*(\*[^/][^*\s]+)*/
+                $.groovy_doc_param,
+                $.groovy_doc_throws,
+                $.groovy_doc_tag,
+                $.groovy_doc_at_text,
+                /([^@*]|\*[^/])([^*\s@]|[^\s\n]@|\*[^/])+/,
+              ),
+            ),
+            token(prec(1, /\*+\//)),
           ),
         ),
-        '*/'
       ),
 
     groovy_doc_param: $ => seq (
